@@ -46,6 +46,8 @@ It (potentially) may provide:
 * [Favourites](Favourites)
 * [Public](Public)
 * [CSR Templates](Templates)
+* [Backend Storage](Backend Storage)
+* [Reminders](Reminders)
 
 * Various Javscript libraries and projects provide the the ability to generate keys, generate CSR's, decode certificate details... etc.
 * Backend data could be stored in a simple sqlite database file.  However, most of the data (all of the secure data) would simply just be stored as textual blobs of encrypted and encoded data.  Anyone obtaining the database file will still not have access to the secured content (because it was encrypted by the user before even arriving at the server).
