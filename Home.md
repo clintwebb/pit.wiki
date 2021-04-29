@@ -37,13 +37,12 @@ It will provide:
 
 # Technical Implementation
 
-* [authentication](Authentication)
-* [Authentication](Authentication.md)
-* [Organisations](Organisations.md)
-* [Process Queues](ProcessQueues.md)
-* [Data Packs](Packs.md)
-* [Favourites](Favourites.md)
-* [Public](Public.md)
+* [Authentication](Authentication)
+* [Organisations](Organisations)
+* [Process Queues](ProcessQueues)
+* [Data Packs](Packs)
+* [Favourites](Favourites)
+* [Public](Public)
 * Various Javscript libraries and projects provide the the ability to generate keys, generate CSR's, decode certificate details... etc.
 * Backend data could be stored in a simple sqlite database file.  However, most of the data (all of the secure data) would simply just be stored as textual blobs of encrypted and encoded data.  Anyone obtaining the database file will still not have access to the secured content (because it was encrypted by the user before even arriving at the server).
 * The backend server itself does very little PKI stuff.  All it does is maintain user details, and blobs of encrypted data..    all the actual functionality will be done in the browser, where it requests these blobs of data and decodes it locally with passphrases from the user that have not been sent to the server.

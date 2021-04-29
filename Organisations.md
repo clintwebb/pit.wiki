@@ -30,8 +30,8 @@ The rights themselves are pretty static, but the Levels and the rights associate
 
 
 See:
-* [Rights](Rights.md)
-* [Entries](Entries.md)
+* [Rights](Rights)
+* [Entries](Entries)
 
 The access levels configured within an organisation only apply to within that organisation.
 
@@ -129,7 +129,7 @@ Some automated processes, and internal tasks within the system, may not be able 
 
 # Packet Chains.
 
-See [Packet Chains](PacketChains.md)
+See [Packet Chains](PacketChains)
 
 
 

@@ -29,6 +29,6 @@ The rights are:
 * Can view Implementation Scripts
 * Can execute Implementation Scripts
 * Can add/modify Implementation Scripts
-* Can queue data insertions.  See [Process Queues](ProcessQueues.md)
+* Can queue data insertions.  See [Process Queues](ProcessQueues)
 * Can contain items that are publically viewable.
 

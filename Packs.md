@@ -8,7 +8,7 @@ Almost everything is maintained by pairs of Private/Public keys.
 
 Packs are almost always contained within either a Process Queue or a Store.
 
-Packs are essentially also what [Packet Chains](PacketChains.md) are made up of.
+Packs are essentially also what [Packet Chains](PacketChains) are made up of.
 
 ## Example
 
