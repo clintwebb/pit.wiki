@@ -1,0 +1,72 @@
+# Authentication
+
+Since all the decoding of the sensitive information will be at the users endpoint (their browser), we need to ensure that the authentication process is secure.  Also it needs to be able to withstand brute force attacks even if the raw server data is obtained.
+
+NOTE that although the system uses encryption and stores very little un-encrypted data on the server, the experience for the user, should be as close as possible to what they are used to with a regular older system.
+
+## First Login
+
+PIT is generally intended that anyone who has access to the server, can create accounts on it, and use it (although that can be locked down when implemented).
+When the user accesses the site, they are presented with a login page, and if open to all users, an option to create an account.
+
+### Creating an account on an open system.
+
+* User accesses teh website
+* User selects that they want to create an account.
+* User enters in the required details (username, password)
+    * The server generates a unique private/public pair for the user (this will only be used for comms between user and server to avoid relying on HTTPS which may or not be compromised).
+    * The server sends the public key to the user (all sensitive data after this point will be encrypted by the client browser before sending to the server).
+    * the server sends some semi random data to the user (signed by the server using the unique-server-private-key, like a CSR).
+    * The username and password entered by the user, will be used to generate a large string (hashed).
+    * A private/public key pair for the user is generated in the browser.
+    * A copy of the private key will be protected by that large string (passphrase).
+    * the semi-random data provided by the server (unique to this user) will be encrypted by that passphrase.
+    * The private key copy will be encrypted by the public key provided by the server
+    * the browser uses the client private key to sign the server data.
+    * the signed data is then returned to the server.
+    * This means that the server has a copy of the key.  But does not have a copy of the passphrase that was used to encrypt it.
+    * All the relevant information is stored in the browser storage.
+* Since the account is new, a Root message tree will be created in the browser, encrypted and sent to the server.  This will be the basis of all future changes and additions to the users stored information.
+* Account details are saved on the server.
+
+
+
+### Creating an account on a closed system.
+
+Closed systems can be implemented in several ways.
+* Login via LDAP
+* New Account by invitation
+* New Account restricted to email authentication over specific limited domains
+* Login by approval
+
+
+
+### Logging in on same browser
+
+* When the user accesses the site, it looks in the session data to verify it has all the information it needs.
+* If the session has not expired, it will attempt to return to the information that was being presented (for example, if a browser is closed)
+* If the session has expired, it will ask the user for username and password.
+    * Browser will validate the username and password against the stored data to validate.
+    * Using the stored credentials, Browser will request from the server to validate the account.
+    * Browser will know what the last session version number was, it will ask for updates from the primary queue.
+    * Server will send the primary queue updates (which are notifications, requests for approval, acknowledgements of approval, warnings, etc)
+    * Browser will process the primary queue updates, and alert the user of items that need to be actioned.  (note that entries in the primary queue will potentially cancel out.  there might be a message that says "please approve this" and then another message in the queue where you approved it.  This no longer requires action.
+
+### Loggin in on a new system (that doesn't have stored data)
+
+Although most people will use the same computer to access the site, that wont always be the case.  If they try to login on a different computer, we want the experience to be the same as they are already currently used to (we dont want to make them carry around a certificate wallet, or anything else they aren't used to).  They just want to type in their username and password and access the services like they already have been doing.  But we need to do it in a way that keeps all the data secure.  In theory, we could do this every time, and not actually store anything on their computer.
+
+* User will access the website.
+* Browser will detect it has no stored information.
+* Browser will ask the user for username and password.
+* Browser will request initial verification of account (username presented, password hashed).
+* Server will send encrypted key packet, if hash is accepted.
+* Browser will extract from teh key packet, the users private key block.
+* Browser will hash the username and password to establish the passphrase to unlock the private key.
+* Browser will apply the required information to the browser storage to use again in the future.
+
+### Logging in on a public system (dont store data)
+
+This will be similar to logging in on a new system, except that it will not store the information in the browser storage, but will instead be in session storage.  It will also inform the server to put a very small timeout on the session-key.   This means that the actual browser will need to periodically tell the server to update the session key, but it will only do that while the user is interacting with the site (even if it is all local in the browser and not needing to commit information to the site data.  One other thing the site will do, is verify the certificate of that is presented on the browser, is actually the certificate presented by the site.
+
+
