@@ -71,6 +71,12 @@ Note that the snapshot will not be entirely definitive.  Because each group with
 
 The most intensive part of the process is when a large re-structuring occurs (Access Layers are altered, or users are removed from the organisation).  In this case, all the keys need to be re-coded, and can take some time.   This could also be done in a partial way, and also when other users access the service.  While they are using it, in the background it can be rebuilding the structure.  Once all the items have been recoded, then the old keys would be retired.
 
+## Compression
+
+Since we will generally be storing chunks of data, it would be a benefit if we can reduce the size of such data.  Since almost all the actual processing is being done in browsers, and therefore JavaScript, if we are going to compress the data, then that is where we would be doing it (and remember, potentially doing it on Mobile Phones).
+
+There exists a very interesting javascript compression library.  See [lz-string](https://pieroxy.net/blog/pages/lz-string/index.html)
+
 
 # Revoking User Access
 
