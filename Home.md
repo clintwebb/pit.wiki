@@ -1,17 +1,19 @@
-Welcome to the pit wiki!
-
 # Overview
 
-Will provide general PKI infrastructure functionality in a web interface for general system operators.
-It is not intended to be a fully integrated enterprise PKI system, but instead a simple and easy to use (and scale) system to store sensite security information.
+PIT will provide general PKI infrastructure functionality in a web interface for general system operators, as well as store sensitive data (like private keys and other security information), in a secure way.
+
+It is not intended to be a fully integrated enterprise PKI system, but instead a simple and easy to use (and scale) system to store sensitive security information.
 
 It will provide:
 * the ability to template certificate requirements, so that they can be renewed easily every year.
-* Rosters of admins to be assigned certificates to manage.
 * generate a new Private-Key and CSR based on the template, and securely stored in the system.
 * attached signed certificates for later access and use.
 * document the required operations to complete installation of the certificate (wiki-like).
 * also provide the ability to store passwords, and files.
+
+It (potentially) may provide:
+* Rosters of admins to be assigned certificates to manage.
+
 
 # Design Goals
 
@@ -43,6 +45,8 @@ It will provide:
 * [Data Packs](Packs)
 * [Favourites](Favourites)
 * [Public](Public)
+* [CSR Templates](Templates)
+
 * Various Javscript libraries and projects provide the the ability to generate keys, generate CSR's, decode certificate details... etc.
 * Backend data could be stored in a simple sqlite database file.  However, most of the data (all of the secure data) would simply just be stored as textual blobs of encrypted and encoded data.  Anyone obtaining the database file will still not have access to the secured content (because it was encrypted by the user before even arriving at the server).
 * The backend server itself does very little PKI stuff.  All it does is maintain user details, and blobs of encrypted data..    all the actual functionality will be done in the browser, where it requests these blobs of data and decodes it locally with passphrases from the user that have not been sent to the server.
