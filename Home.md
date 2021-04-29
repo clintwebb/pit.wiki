@@ -37,6 +37,7 @@ It will provide:
 
 # Technical Implementation
 
+* [authentication](Authentication.md)
 * [Authentication](Authentication.md)
 * [Organisations](Organisations.md)
 * [Process Queues](ProcessQueues.md)
