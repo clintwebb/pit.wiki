@@ -14,8 +14,8 @@ SAN's can also be included in the CSR template.  This would be useful for people
 
 > Why are we distinguishing between CSR's and CSR Templates?   
 
-Yes, it is true that a new CSR can be regenerated from an existing CSR, but to ensure that the system is intuitive, we need to maintain a distinction between the storing of historical CSRs, and a template from which CSR's are built.   
+Yes, it is true that a new CSR can be regenerated from an existing CSR, but to ensure that the system is intuitive, we need to maintain a distinction between the storing of historical CSRs, and a template from which CSR's are built.  To make things easier, users could upload a CSR, and then use that to create a template.  
 
-To make things easier, users could upload a CSR, and then use that to create a template.  To ensure this is quite obvious for Users, when people open up an Entry that is a certificate, at the very top, it will show the details of the Template that would essentially be used for the certificate.  Users will see what is in the certificate, and some buttons will allow for simple and easy generation of CSR's that can be used to request certificates from 3rd parties... or could be generated within the internal PKI.
+To ensure this is quite obvious for Users, when people open up an Entry that is a certificate, at the very top, it will show the details of the Template that would essentially be used for the certificate.  Users will see what is in the certificate, and some buttons will allow for simple and easy generation of CSR's that can be used to request certificates from 3rd parties... or could be generated within the internal PKI.
 
 At the same time, the CSR's that were previously used, would still be in the system, so that people can look at previous certificates and CSR's for any reason.
