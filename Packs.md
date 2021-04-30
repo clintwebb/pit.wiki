@@ -10,6 +10,8 @@ Packs are almost always contained within either a Process Queue or a Store.
 
 Packs are essentially also what [Packet Chains](PacketChains) are made up of.
 
+To improve performance, changes to the data within an organisation, would be combined into a single pack wherever appropriate.  It could also merge packs together, to reduce wasted space and interactions.  We do not want the browser to have to make thousands of queries to the server, in order to get the information, plus it takes effort to encrypt and decrypt the packs, so dont want to do that over and over.
+
 ## Example
 
 To simulate how the private/public keypairs are used to encrypt and decrypt the data, this example of encrypting files is essentially the same process.
