@@ -46,6 +46,8 @@ Fairly simple, here is a simple function
       sqlite3 -init <(echo ".timeout 20000") $DB_FILE "$1" 2>/dev/null
     }
 
+It is important to note, that a solution implemented this way, is for periodic use.   It would not work well under significant load.  Although, the system itself should not actually need to query or change the database often.  Almost all the heavy lifting is just storing and retrieving encrypted packs.
+
 And this would be used, simply...
 
     function create_settings_table() {
@@ -55,8 +57,8 @@ And this would be used, simply...
     function set_setting() {
         local NAME=$1
         local VALUE=$2
-        local VNAME=$(query "SELECT Value FROM Settings WHERE Name='$NAME';")
-        if [ -z "$VNAME" ]; then
+        local VVAL=$(query "SELECT Value FROM Settings WHERE Name='$NAME';")
+        if [ -z "$VVAL" ]; then
                 # No Setting.
                 query "INSERT INTO Settings (Name, Value) VALUES ('$NAME', '$VALUE');"
         else
