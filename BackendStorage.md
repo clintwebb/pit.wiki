@@ -77,11 +77,9 @@ And those functions can be used like
 
 Rather simple.
 The 'query' function can be used to INSERT, UPDATE, DELETE, SELECT... etc.
-The only caveat, is that to make it very easy to manage... design the database so that in most (if not all) cases, the system would only need one result from a query.   It becomes a little more complex to process, when expecting (or receiving) more than one row of a result.
+The only caveat, is that to make it very easy to manage... design the database so that in most (if not all) cases, the system would only need one result from a query.  If you make the query return two columns for example, you then need to be able to parse the entire row returned to determine those values.
 
-So far in every implementation where I have used this, I have been able to design the system so that in each operation only expect one Row as a result.
+It becomes even more complex to process, when expecting (or receiving) more than one row of a result.
 
-
-
-
+So far in every implementation where I have used this, I have been able to design the system so that in each operation only expect one value as a result.
 
