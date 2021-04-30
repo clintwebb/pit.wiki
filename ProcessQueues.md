@@ -8,5 +8,8 @@ All information in queues are in a Pack.
 Every Pack in a queue is encrypted (with the public cert of the recipient of the pack).
 Recipient of an entry in the queue will either be an Individual, or an Access Level.  (may also potentially be a Group, but not sure yet).
 
+This will generally be used for only a small limited number of use cases.  Such as:
+* Automated systems providing encrypted data that can only be unpacked by someone with the appropriate keys.
+* Invitations/Authorisations
 
 
