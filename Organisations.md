@@ -10,6 +10,9 @@ A user to the system can create an organisation.  However, the organisation isn'
 
 On a side note, each users Personal structure that was setup when they created the account, is, in itself, an organisation.  Behaves the same way, but is created automatically for the user.  In order for someone to access another organisation, it needs to be linked to the users primary organisation (meaning they now have access, and that access is stored in the users primary organisation).
 
+Note that anyone given access to an organisation, will have full control of that organisation.  They have the technical means to make changes.
+
+
 ## Encryption of Data
 
 ### Public and Private Keys.
@@ -29,18 +32,9 @@ The public key is also used for external parties to encrypt the contents of data
 
 > An example of this would be where you have an automated system that builds up new servers.  As part of that process it generates a random new password for the root account.  It encrypts that password using AES and the Public cert of the organisation, and sends it to PIT to store.  This allows for it to be communicated and stored without ever knowing the Private key of the organisation.
 
-## Access Levels
-
-Since in most cases, people using this product, will likely be granting full (or almost full) access to everyone they have in the organisation.  Therefore it is unlikely that people will be wanting more granular control of a product of this nature, so will not increase the complexity.
-
-Generally, at least for the initial development of this product, anyone granted access to the organisation will have full control of everything within it.
 
 See:
 * [Entries](Entries)
 * [Process Queues](ProcessQueues)
 * [Packet Chains](PacketChains)
-
-
-
-
 
