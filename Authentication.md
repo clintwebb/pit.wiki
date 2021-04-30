@@ -11,10 +11,10 @@ When the user accesses the site, they are presented with a login page, and if op
 
 ### Creating an account on an open system.
 
-* User accesses teh website
+* User accesses the website.
 * User selects that they want to create an account.
 * User enters in the required details (username, password)
-    * The server generates a unique private/public pair for the user (this will only be used for comms between user and server to avoid relying on HTTPS which may or not be compromised).
+    * The server generates a unique private/public pair for the user session (this will only be used for comms between user and server to avoid relying on HTTPS which may or not be compromised).  This is not the keypair that the User generates that will be used to access sensitive information.  
     * The server sends the public key to the user (all sensitive data after this point will be encrypted by the client browser before sending to the server).
     * the server sends some semi random data to the user (signed by the server using the unique-server-private-key, like a CSR).
     * The username and password entered by the user, will be used to generate a large string (hashed).
@@ -33,7 +33,7 @@ When the user accesses the site, they are presented with a login page, and if op
 
 ### Creating an account on a closed system.
 
-Closed systems can be implemented in several ways.
+Closed systems can be implemented in several ways (but these will only be implemented when there is a demand for it).
 * Login via LDAP
 * New Account by invitation
 * New Account restricted to email authentication over specific limited domains
@@ -52,7 +52,7 @@ Closed systems can be implemented in several ways.
     * Server will send the primary queue updates (which are notifications, requests for approval, acknowledgements of approval, warnings, etc)
     * Browser will process the primary queue updates, and alert the user of items that need to be actioned.  (note that entries in the primary queue will potentially cancel out.  there might be a message that says "please approve this" and then another message in the queue where you approved it.  This no longer requires action.
 
-### Loggin in on a new system (that doesn't have stored data)
+### Logging in on a new system (that doesn't have stored data)
 
 Although most people will use the same computer to access the site, that wont always be the case.  If they try to login on a different computer, we want the experience to be the same as they are already currently used to (we dont want to make them carry around a certificate wallet, or anything else they aren't used to).  They just want to type in their username and password and access the services like they already have been doing.  But we need to do it in a way that keeps all the data secure.  In theory, we could do this every time, and not actually store anything on their computer.
 
@@ -61,12 +61,12 @@ Although most people will use the same computer to access the site, that wont al
 * Browser will ask the user for username and password.
 * Browser will request initial verification of account (username presented, password hashed).
 * Server will send encrypted key packet, if hash is accepted.
-* Browser will extract from teh key packet, the users private key block.
+* Browser will extract from the key packet, the users private key block.
 * Browser will hash the username and password to establish the passphrase to unlock the private key.
 * Browser will apply the required information to the browser storage to use again in the future.
 
-### Logging in on a public system (dont store data)
+### Logging in on a public system (don't store data)
 
-This will be similar to logging in on a new system, except that it will not store the information in the browser storage, but will instead be in session storage.  It will also inform the server to put a very small timeout on the session-key.   This means that the actual browser will need to periodically tell the server to update the session key, but it will only do that while the user is interacting with the site (even if it is all local in the browser and not needing to commit information to the site data.  One other thing the site will do, is verify the certificate of that is presented on the browser, is actually the certificate presented by the site.
+This will be similar to logging in on a new system, except that it will not store the information in the browser storage, but will instead be in session storage.  It will also inform the server to put a very small timeout on the session-key.   This means that the actual browser will need to periodically tell the server to update the session key, but it will only do that while the user is interacting with the site (even if it is all local in the browser and not needing to commit information to the site data.  
 
 
