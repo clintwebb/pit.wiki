@@ -31,5 +31,57 @@ Yes.  Since there are likely scenarios, where the maintainer of the system might
 Real world examples of this, since each individual user also has an Organisation... the administrators, may decide to delete the organisations of Users that are no longer within the company.  Unless we could decrypt the users Data Packs, we wouldn't know which ones to remove and they would stay there forever.
 
 
+### Storage mechanism and interface
+
+Since the client-side will be talking to the server, and asking the server to deliver packs, this is actually fairly simple and straightforward.  The programming would not be very difficult, but would need to lookup some data.
+
+This could actually easily be done with bash and sqlite3, so that way no other programming infrastructure is required (like python, node, etc...).
+
+#### Sqlite from bash
+
+Fairly simple, here is a simple function
+
+    # This query function will allow us to perform an operation, but wait for 20 seconds if the file is locked.
+    function query() {
+      sqlite3 -init <(echo ".timeout 20000") $DB_FILE "$1" 2>/dev/null
+    }
+
+And this would be used, simply...
+
+    function create_settings_table() {
+      query "CREATE TABLE Settings (Name TEXT UNIQUE, Value TEXT DEFAULT NULL);"
+    }
+              
+    function set_setting() {
+        local NAME=$1
+        local VALUE=$2
+        local VNAME=$(query "SELECT Value FROM Settings WHERE Name='$NAME';")
+        if [ -z "$VNAME" ]; then
+                # No Setting.
+                query "INSERT INTO Settings (Name, Value) VALUES ('$NAME', '$VALUE');"
+        else
+                query "UPDATE Settings SET Value='$VALUE' WHERE Name='$NAME';"
+        fi
+    }
+
+    function get_setting() {
+        local NAME=$1
+        local VALUE=$(query "SELECT Value FROM Settings WHERE Name='$NAME';")
+        echo "$VALUE"
+    }
+
+And those functions can be used like
+
+    # Get Download Path
+    local DPATH=$(get_setting "DownloadDir")
+
+Rather simple.
+The 'query' function can be used to INSERT, UPDATE, DELETE, SELECT... etc.
+The only caveat, is that to make it very easy to manage... design the database so that in most (if not all) cases, the system would only need one result from a query.   It becomes a little more complex to process, when expecting (or receiving) more than one row of a result.
+
+So far in every implementation where I have used this, I have been able to design the system so that in each operation only expect one Row as a result.
+
+
+
 
 
