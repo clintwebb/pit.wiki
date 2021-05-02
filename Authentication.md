@@ -14,19 +14,24 @@ When the user accesses the site, they are presented with a login page, and if op
 * User accesses the website.
 * User selects that they want to create an account.
 * User enters in the required details (username, password)
-    * The server generates a unique private/public pair for the user session (this will only be used for comms between user and server to avoid relying on HTTPS which may or not be compromised).  This is not the keypair that the User generates that will be used to access sensitive information.  
-    * The server sends the public key to the user (all sensitive data after this point will be encrypted by the client browser before sending to the server).
-    * the server sends some semi random data to the user (signed by the server using the unique-server-private-key, like a CSR).
+    * Secondary secure [session](Sessions) is established (this is done with every data interaction)
+        * Browser generates a private/public key pair for the session.
+        * Browser sends a request to the server to establish a session, and provides the public key.
+        * The server generates a unique private/public pair for the user session.
+        * The server determines a hash of the server-key and the client-key to generate a sessionID.
+        * The server sends the sessionID, and the public key to the user, encrypted by the client-session-key (all sensitive data after this point will be encrypted by the client browser before sending to the server, and by the server before sending to the client).
     * The username and password entered by the user, will be used to generate a large string (hashed).
     * A private/public key pair for the user is generated in the browser.
     * A copy of the private key will be protected by that large string (passphrase).
-    * the semi-random data provided by the server (unique to this user) will be encrypted by that passphrase.
-    * The private key copy will be encrypted by the public key provided by the server
-    * the browser uses the client private key to sign the server data.
-    * the signed data is then returned to the server.
+    * Browser generates some semi random data (which we will call an Account-Guard)
+    * Browser sends an account creation request, which includes:
+        * A copy of the Account-Guard data that has been hashed with the long-passphrase
+        * A copy of the raw Account-Guard data.
+        * A copy of the users-private key that has been protected by the long-passphrase
+    * Server receives this packet, creates an account with the very very basics.  Nothing else is known, about it, other than it is a unique account.  The server doesn't know the username, doesn't know the password.  It doesn't even have the public key.
     * This means that the server has a copy of the key.  But does not have a copy of the passphrase that was used to encrypt it.
     * All the relevant information is stored in the browser storage.
-* Since the account is new, a Root message tree will be created in the browser, encrypted and sent to the server.  This will be the basis of all future changes and additions to the users stored information.
+* Since the account is new, a default Group pack will be created in the browser, encrypted and sent to the server.  This will be the basis of all future changes and additions to the users stored information.
 * Account details are saved on the server.
 
 
