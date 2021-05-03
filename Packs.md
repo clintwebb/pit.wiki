@@ -12,6 +12,25 @@ Packs are essentially also what [Packet Chains](PacketChains) are made up of.
 
 To improve performance, changes to the data within an organisation, would be combined into a single pack wherever appropriate.  It could also merge packs together, to reduce wasted space and interactions.  We do not want the browser to have to make thousands of queries to the server, in order to get the information, plus it takes effort to encrypt and decrypt the packs, so dont want to do that over and over.
 
+## Stored Contents
+
+The internals of the Pack is a JSON structure that the browser will use... but the stored Pack on the server has no knowledge of what is actually in the Pack.   The Pack is stored simply as a JSON structure with a key (that is encrypted), and the data itself (also encrypted)
+
+Note that data will be compressed using a compression algorithm to also save space.
+
+It would basically look something like this:
+
+```
+pack: {
+  pid: "^%SHJSGDSD^661`2356GHG"
+  key: "ABKDJJDFLSKNDFKHBSDFLJNSKDBCFKJBFDFdsf"
+  data: "KABSDJHN:LASMDOHBAD:FNASHDBFK:JSDFKHSLFKJ(*&DSYFTSDF&GSDF^#T(_*J)J(_&HF(_SHF*&D6g7y08hg1928hiu*&G)*^G*F"
+}
+```
+
+That is just a made-up example.. but is essentially what each pack would look like when downloaded.
+
+
 ## Example
 
 To simulate how the private/public keypairs are used to encrypt and decrypt the data, this example of encrypting files is essentially the same process.
