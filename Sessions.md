@@ -10,7 +10,7 @@ That being said... if we do end up supporting SSO or any other secondary authent
 
 On the Server, session details are stored in the [Database](DatabaseStructure).
 
-On the Client browser, the session details are stored in the "window.sessionStorage" storage in the browser.  See [this](https://www.w3schools.com/html/html5_webstorage.asp).  It only exists while the browser tab is open.  Yes, that does mean that if you have multiple tabs open for this service, each will have its own session.
+On the Client browser, the session details are stored in the [window.sessionStorage](https://www.w3schools.com/html/html5_webstorage.asp) storage in the browser.  It only exists while the browser tab is open.  Yes, that does mean that if you have multiple tabs open for this service, each will have its own session.
 
 ## Establishing a new session
 
