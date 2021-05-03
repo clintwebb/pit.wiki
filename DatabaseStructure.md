@@ -50,7 +50,9 @@ CREATE TABLE Organisations (
 CREATE TABLE ProcessQueues (
   OrgID INTEGER,
   CreateTime DATETIME,
-  PackID STRING
+  PackID STRING,
+  SessionID STRING DEFAULT NULL,
+  ProcessTime DATETIME
 );
 ```
 
