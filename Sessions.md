@@ -56,6 +56,18 @@ Every time the browser interacts with the server regarding 'Data', it will requi
 * use the decrypted key, to decrypt the data-block (which should be JSON).
 * Update the session info with a new expiry time which is current-time + the session renewal time.
 
+## Closing a session
+
+When a client actually logs out of the site in the browser, then a request is made to cancel the client session.  Note however, that the request to cancel, is actually inside the encrypted packet being sent.  You cannot cancel the session without knowing the client-private-key.  
+
+On the server, to cancel a session, it simply removes the entry from the database.
+
+## Sessions timing out.
+
+Since in many cases, people will simply close the tab in their browser, or leave it idle for a time, so there will be no specific action which forces a timeout.
+
+Whenever a session is utilised (ie, the clients sends some data inside a session-packet), the expiry time for that session in the database is adjusted (basically current-time plus the renewal time).  At the same time, it will also purge any entries that have expired.
+
 ## Invalid Sessions
 
 When a request is made to the server, it is encrypted by the browser with the session details it has.  However, if the session is no longer valid (which can be for many reasons), then a new session will need to be established and the old session discarded.
@@ -64,7 +76,9 @@ When a request is made to the server, it is encrypted by the browser with the se
 
 When a Session exists, it is given an Expiry time, and an Expiry Renewal Value.  The server keeps track of the sessions, but it is based on its time.   The client also keeps track of the expiry, but in its own time.   A specific renewal value is determined during the intiation of the session, and that is used to adjust the expiry time on both sides.. however, it is possible for the server and client to be out of sync with time.  Also, if the client or server changes time due to day-light-savings time, then its possible for the sessions to then become invalid.
 
+## Renewal Times
 
+When the client attempts to establish a connection, it specifies a desired timeout. 
 
 
 ## Other...
