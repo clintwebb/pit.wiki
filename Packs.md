@@ -1,7 +1,7 @@
 # Data Packs
 
 Every element within the system is essentially a pack of data (in most cases JSON).
-These Data Packs are chained together to form generate essentially a logbook of information.
+These Data Packs are chained together to form essentially a logbook of information.
 Each data pack is encrypted.  The keys chosen to encrypt the data pack depends on the level of access that it is limited to.
 
 Almost everything is maintained by pairs of Private/Public keys.
