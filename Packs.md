@@ -31,6 +31,15 @@ pack: {
 That is just a made-up example.. but is essentially what each pack would look like when downloaded.
 
 
+# Sending packs to the server
+
+To ensure that the pack is valid, and part of an organisation (and not just some random data filling up our services), we do need to validate it.
+
+Every pack is actually part of an organisation... including the main pack itself.  So when Packs are sent by the browser, they indicate which organisation it is for, and will also generate a signature of the data in the pack, and include that with the pack.
+
+The server can therefore use the stored public key to verify that whoever is submitting that pack for the organisation actually has the private key to sign it.
+
+
 ## Example
 
 To simulate how the private/public keypairs are used to encrypt and decrypt the data, this example of encrypting files is essentially the same process.
