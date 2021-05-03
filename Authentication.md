@@ -28,10 +28,11 @@ When the user accesses the site, they are presented with a login page, and if op
         * A copy of the Account-Guard data that has been hashed with the long-passphrase
         * A copy of the raw Account-Guard data.
         * A copy of the users-private key that has been protected by the long-passphrase
-    * Server receives this packet, creates an account with the very very basics.  Nothing else is known, about it, other than it is a unique account.  The server doesn't know the username, doesn't know the password.  It doesn't even have the public key.
-    * This means that the server has a copy of the key.  But does not have a copy of the passphrase that was used to encrypt it.
+    * Server receives this packet, creates an account with the very very basics.  Nothing else is known about it, other than it is a unique account.  The server doesn't know the username or the password.  It doesn't even have the public key.
+    * This means that the server has a copy of the private-key for the account.  But does not have a copy of the passphrase that was used to encrypt it.  So it cannot use it.  It is only storing it so that authentication can be done one browsers that do not have a copy of the key (ie, the user uses a different browser to access the service.  They need to use their username and password correctly to obtain a copy of the private-key and to decrypt it)
     * All the relevant information is stored in the browser storage.
 * Since the account is new, a default Group pack will be created in the browser, encrypted and sent to the server.  This will be the basis of all future changes and additions to the users stored information.
+* Browser will then walk the user through setting up any additional information.  They will be warned that unless they specifically request it, others wont have access to any of their details.
 * Account details are saved on the server.
 
 
@@ -63,11 +64,13 @@ Although most people will use the same computer to access the site, that wont al
 
 * User will access the website.
 * Browser will detect it has no stored information.
+* Browser will initiate a [session](Sessions).
 * Browser will ask the user for username and password.
 * Browser will request initial verification of account (username presented, password hashed).
 * Server will send encrypted key packet, if hash is accepted.
 * Browser will extract from the key packet, the users private key block.
 * Browser will hash the username and password to establish the passphrase to unlock the private key.
+* Browser will now request the appropriate Group packs.
 * Browser will apply the required information to the browser storage to use again in the future.
 
 ### Logging in on a public system (don't store data)
