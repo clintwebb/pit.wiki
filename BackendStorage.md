@@ -17,7 +17,7 @@ So that the system can work efficiently, there is some tracking of the various B
 * UserID and their Primary Organisation (access to other organisations will be included in their primary organisation), and also account recovery packets.
 * 'Public' information for the Organisation (eg, primary contact, authorization contact, etc.), 
 
-
+See [Database Structure](DatabaseStructure)
 
 ## Packs Storage
 
