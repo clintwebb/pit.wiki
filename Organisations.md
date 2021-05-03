@@ -1,28 +1,28 @@
 # Organisations
 
-Within the PIT product, Organisations are just a mechanism to group information and make it available to authorised members of that organisation.
+Organisations are just a mechanism to group information and make it available to authorised members of that organisation.
 It could be of a team, of a project, or of an actual organisation... the real world group is irrelevant, but within the product, it represents an isolated structure.
 
 Users can be members of different organisations, but organisations themselves do not have any interactions.
 There is no information shared between organisations.  There is no hierarchy of organisations.
 
-A user to the system can create an organisation.  However, the organisation isn't specifically tied to that user.  However, since that user created it, then they would start out having full rights to it.
+A user to the system can create an organisation.  However, the organisation isn't specifically tied to that user, other than that user created it, therfore they would start out having access to it, and can invite/allow others to access that organisation.   They person who created the Organisation can also be removed from it.  Everyone who has access to the organisation, actually has full control of it.
 
 On a side note, each users Personal structure that was setup when they created the account, is, in itself, an organisation.  Behaves the same way, but is created automatically for the user.  In order for someone to access another organisation, it needs to be linked to the users primary organisation (meaning they now have access, and that access is stored in the users primary organisation).
 
-Note that anyone given access to an organisation, will have full control of that organisation.  They have the technical means to make changes.
+Note that anyone given access to an organisation, will have full control of that organisation.  They have the technical means to make any changes.
 
 
 ## Encryption of Data
 
 ### Public and Private Keys.
 
-There is a Private/Public key pair, and that is used to encrypt and decrypt the packing keys.
+There is a Private/Public key-pair, and that is used to encrypt and decrypt the packing keys.
 Since users are tied to their specific organisation... the cert/key for the User, is also the cert/key for the organisation tied directly to that user.  They are essentially the same thing.
 
 #### The Private Key for an Organisation
 
-The private key for the organisation is never actually stored as part of the organisation.  It is instead stored and used by the users who have access to the organisation.   Note that this is provided to potentially EVERYONE who has even the slightest access to the organisation (other than Public, which is slightly different).  Even people who only have READ access to only 1 item in the Organisation, will have access to the private key for the organisation.  However, actual data is not stored at the organisation level, but at the Group levels.
+The private key for the organisation is never actually stored as part of the organisation.  It is instead stored and used by ALL the users who have access to the organisation.
 
 #### The Public Key for an Organisation
 
