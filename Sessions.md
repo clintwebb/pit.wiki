@@ -10,7 +10,7 @@ That being said... if we do end up supporting SSO or any other secondary authent
 
 On the Server, session details are stored in the [Database](DatabaseStructure).
 
-On the Client browser, the session details are stored in the [window.sessionStorage](https://www.w3schools.com/html/html5_webstorage.asp) storage in the browser.  It only exists while the browser tab is open.  Yes, that does mean that if you have multiple tabs open for this service, each will have its own session.
+On the Client browser, the session details are stored in the [window.sessionStorage](https://www.w3schools.com/html/html5_webstorage.asp) in the browser.  It only exists while the browser tab is open.  Yes, that does mean that if you have multiple tabs open for this service, each will have its own session.
 
 ## Establishing a new session
 
@@ -79,6 +79,15 @@ When a Session exists, it is given an Expiry time, and an Expiry Renewal Value. 
 ## Renewal Times
 
 When the client attempts to establish a connection, it specifies a desired timeout. 
+
+
+## Maintaining a Session
+
+While the user is actively using the Browser application (ie, mouse movement inside the window, clicking on things, etc), the browser will send a message periodically (roughly every minute) to the server, just to keep the session open.  This will not normally be needed just for the session, but also to handle incoming [ProcessQueue](ProcessQueue) packs.  Essentially the browser is saying "Do you have anything new for me?".  This also refreshes the session.
+
+If the user is not actively using the Browser tab, as long as the browser hasn't paused it, it will send a request to the server less frequently, but still periodically... maybe every 5 minutes.  However, note that browsers will pause activity in tabs that are not being used by the user.  This is out of our control, and still works for us anyway.   
+
+If the session does timeout, the only affect for the user is that it might take a little longer than normal to do what they are expecting it to do.
 
 
 ## Other...
