@@ -16,8 +16,27 @@ CREATE TABLE Sessions (
 );
 ```
 
+## Users
 
+Not much of the users details is stored in the database, but does need a way to 
 
+```
+-- UserID - this is used only internally for simpler database operations.  It is not sent to the user, or used by the user.
+CREATE TABLE Users (
+  UserID INTEGER UNIQUE PRIMARY KEY,
+  Guard STRING,
+  RecoveryPack STRING,
+  OrgPack STRING
+);
+```
 
+## Organisations
 
+Organisations are similar to Users, but have no requirement to maintain recovery information.  So the main information is stored in other users packs.  However, there is occassions where organisations want some information made public, and that will be maintained in the database.  None of it should be considered private or sensitive.  Only information that would be safe to go to the "Public" would end up here.
 
+```
+CREATE TABLE Organisations (
+  OrgID INTEGER UNIQUE PRIMARY KEY,
+
+);
+```
