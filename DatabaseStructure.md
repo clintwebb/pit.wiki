@@ -37,6 +37,7 @@ Organisations are similar to Users, but have no requirement to maintain recovery
 ```
 CREATE TABLE Organisations (
   OrgID INTEGER UNIQUE PRIMARY KEY,
-
+  OrgPack STRING,
+  PublicKey STRING
 );
 ```
