@@ -28,6 +28,8 @@ But note that it is encrypted, so what it actually will send, is a JSON pack wit
 
 ## Session Data
 
+`api/1/data`
+
 This is where the client is sending a request to the server.  But it is encrypted at the session level.
 
 Client will send:
@@ -50,6 +52,8 @@ But at the session level, server will respond with:
 Closing of the session is actually within the encrypted data pack itself, there is no outside-layer interface to close the session. This is  method to ensure that it is a legitimate request and that the one requesting, actually has the private-key for the session.
 
 ## Submit
+
+`api/1/submit`
 
 These are for special cases where a session isn't practical (one-time submissions of information).
 These will only apply to a specific organisation
