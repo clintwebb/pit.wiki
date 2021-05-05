@@ -42,6 +42,19 @@ CREATE TABLE Organisations (
 );
 ```
 
+## Organisation Targets
+
+[Organisation Targets](OrgTargets) are for submitting content to an organisation without being a member of the organisation.  Targets are specifically established.
+
+```
+CREATE TABLE ProcessQueues (
+  OrgTargetID INTEGER NOT NULL PRIMARY KEY,
+  OrgID INTEGER,
+  Target STRING
+);
+```
+
+
 ## Process Queues
 
 [Process Queues](ProcessQueues) are when some entity that doesn't have access to an organisation is sending a request to be performed on it.
