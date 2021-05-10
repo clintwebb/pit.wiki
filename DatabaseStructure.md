@@ -9,10 +9,8 @@ Each browser [session](Sessions) will be unique and provide an extra layer of en
 ```
 CREATE TABLE Sessions (
   SessionID INTEGER UNIQUE PRIMARY KEY,
-  Expire DATETIME,
-  ExpireRenew INTEGER DEFAULT 600,
-  ServerKey STRING,
-  ClientKey STRING
+  LastAccess DATETIME,
+  ExpireTime INTEGER DEFAULT 600
 );
 ```
 
