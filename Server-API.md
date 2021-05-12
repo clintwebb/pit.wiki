@@ -10,17 +10,16 @@ There will also be a simple section to allow for direct submissions of data to a
 
 ### Create a session
 
-`api/1/new`
+`api/1/session`
 
 This will expect:
 * Client-session-public-key
-* Session-timeout
 
 The server will respond with a JSON pack encrypted with the client-public-key containing:
 * Status
 * SessionID
 * Server-session-public-key
-* expire-time (which may be different to what was requested)
+* expire-time
 
 But note that it is encrypted, so what it actually will send, is a JSON pack with:
 * pack-key (this is encrypted with the client-public-key)
