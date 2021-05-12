@@ -1,6 +1,6 @@
 # Sessions
 
-The service is provided as a web-service, but may not be able to ensure a secure connection, so an added layer of security is included.
+The service is provided as a web-service, but may not be able to ensure a secure connection, so an added layer of security is included.  This ensures that even if over an insecure connection, the datapacks themselves are double encrypted, once at the session layer, and once at the pack layer.
 
 Whenever the clients browser is about to deal with secure data, it asks the Server to establish a Session.
 
@@ -19,7 +19,6 @@ On the Client browser, the session details are stored in the [window.sessionStor
     * extracts the public key from the private key.  (Client-public-key)
     * sends a request to the server to initiate a new session, providing:
         * the Client-public-key.
-        * desired session expiry timeout.
 * Server:
     * receives the request.
     * generates a random private key (Server-private-key)
@@ -27,16 +26,14 @@ On the Client browser, the session details are stored in the [window.sessionStor
     * generates a SessionID (random or sequential... tbd)
     * Inserts an entry into the Sessions database table, which will have
         * SessionID
-        * Server-private-key
-        * Client-public-key
         * ExpireTime
-        * ExpireRenewal (actual session expiry timeout)
+    * Server saves the client cert file.
     * Server generates a response packet, which includes
         * Status (success, fail)
         * SessionID
         * Server-public-key
         * ExpireRenewal (actual session expiry timeout)
-    * Server encrypts the response-packet with the Client-public-key, creating a JSON encoded Pack (including the encryped key, and data)
+    * Server encrypts the response-packet with the Client-public-key, creating a JSON encoded Pack (including the encrypted key, and data)
     * Server responds to the initial query with the response-packet.
 
 Note that the the only keys that are transferred between parties are the Public keys.  The private keys always only remain on their respective sides of the connection.
@@ -46,7 +43,7 @@ Note that the the only keys that are transferred between parties are the Public 
 Every time the browser interacts with the server regarding 'Data', it will require a session.  It will store that data in the Browsers session data.
 
 * Client checks for existing session info.
-* Check the expiry time of the session has not expired.
+* Check that the time of the session has not expired.
     * If it has expired, then initiate the process of requesting a new session.
 * Use the server-public-key to encrypt the pack of data.
 * Send request to the server, which includes the sessionID, and the encrypted packet block.
@@ -78,7 +75,7 @@ When a Session exists, it is given an Expiry time, and an Expiry Renewal Value. 
 
 ## Renewal Times
 
-When the client attempts to establish a connection, it specifies a desired timeout. 
+When the client attempts to establish a connection, the server tells it the session timeout.  Whenever the browser needs to comminicate to the server, it will use that session as long as the time hasn't expired.  Every time it does talk to the server, it will reset the time on the session.
 
 
 ## Maintaining a Session
