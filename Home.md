@@ -41,26 +41,11 @@ It (potentially) may provide:
 * [Reminders](Reminders)
 * [Logging](Logging)
 
-* Various Javscript libraries and projects provide the the ability to generate keys, generate CSR's, decode certificate details... etc.
-* Backend data could be stored in a simple sqlite database file.  However, most of the data (all of the secure data) would simply just be stored as textual blobs of encrypted and encoded data.  Anyone obtaining the database file will still not have access to the secured content (because it was encrypted by the user before even arriving at the server).
-* The backend server itself does very little PKI stuff.  All it does is maintain user details, and blobs of encrypted data..    all the actual functionality will be done in the browser, where it requests these blobs of data and decodes it locally with passphrases from the user that have not been sent to the server.
-* When initially being setup, one administrator user is created.  It establishes its own PKI and credentials that will be used to encrypt all the stored data.  In order for another user to be created, their details are setup, they must create all their secure login information, and once completed, request access to the secured zone (and providing its public cert).  An existing administrator, must then approve access, where they are then provided an encrypted key that is used to decrypt the zone data.
-* This also means that some information can also be protected at higher levels.  For example, a normal admin may be able to do certain operations, but in order to obtain existing private keys, they may first require another admin to approve their request.  To do this, they request access, an email will be sent to the admin, the admin logs in and approves the request.  While approviing it, it will obtain the blob, decode it, and re-encode it with a new random key, the random-key is then encrypted with the users public cert.  The approval, random key (encrypted) and the blob of data (encrypted) is then stored in a queue for that user (and an email sent).  It will only remain in the queue for a certain time before it expires.  When the user logs in and accesses it, they will be able to use their private key to decode it all.
-* The service will also have the ability to store files.  Since these could be of arbitrary sizes, and will generally be isolated, they will be stored differently.  They will also be encrypted, but will not be stored in the database, but instead as separate files.
-
-
-
 # Browser Performance
 
 Since most of the heavy work will actually be done at the Browser, this means that everything needs to be designed so that it can be done linearly and with high performance, while also showing that even if inappropriate data is available to the browser, it is unable to decrypt and process it.
 
 So that the browser doesn't have to decrypt and decipher the entire chain each time, it will certainly be able to encapsulate the general structure and store it in the site or session data within the browser.  The browser would create this 'snapshot' of the organisational structure.  The structure snapshot wont contain all the details, but will essentially allow the browser to display the folder structure rather quickly. When the user wants to open a specific item, then they can do so rather quickly also.
-
-When the 'snapshot' is taken and stored in the browser, it will make note of the Pack that it last represented.  Then, when the user next logs in, it is told what the current head Pack is for the groups.  It can then load in each pack from the head, queuing them up for processing until it finds the one that it already knew about, then it processes each pack from the queue, updating the snapshot as it goes.
-
-Note that the snapshot will not be entirely definitive.  Because each group within it, will essentially maintain its own snapshot, as each group essentially has its own pack-chain.
-
-The most intensive part of the process is when a large re-structuring occurs (Access Layers are altered, or users are removed from the organisation).  In this case, all the keys need to be re-coded, and can take some time.   This could also be done in a partial way, and also when other users access the service.  While they are using it, in the background it can be rebuilding the structure.  Once all the items have been recoded, then the old keys would be retired.
 
 ## Compression
 
@@ -68,29 +53,16 @@ Since we will generally be storing chunks of data, it would be a benefit if we c
 
 There exists a very interesting javascript compression library.  See [lz-string](https://pieroxy.net/blog/pages/lz-string/index.html)
 
+> This compression will be applied to items that will ONLY be processed in the browser.   Anything that needs to be processed server-side (such as public keys, etc) will not be compressed, because the server-side will not have easy access to the same decompression algorithm.
+
 
 # Revoking User Access
 
-Since everything is stored in a highly encrypted linear fashion, unfortunately this does become a problem when revoking access.   Because prior to that revocation, the user had access to the information, now we need to ensure that they dont.  First we should assume that the user might have stored that information somewhere else, so it is no longer secure and should be changed.  The system should therefore flag every item that the user actually retrieved (yes the system will log when particular items are requested, those will now be tainted).
+Since everything is stored in a highly encrypted linear fashion, unfortunately this does become a problem when revoking access.   Because prior to that revocation, the user had access to the information, now we need to ensure that they dont.  First we should assume that the user might have stored that information somewhere else, so it is no longer secure and should be changed.  The system should therefore flag every item that the user potentially had access to, and the administrators should make steps to change the relevant items.
 
 But the primary thing, is to replace all the current data, with new ones that have been encoded with a new key (because the revoked user could still have a copy of the old key).
 
-But to reduce teh effort, we can give them the opportunity to either recode everything from that level and below, or just the Groups that the particular user accessed.  If there is a possibility that the user might have gained access to the raw data on the PIT server, then should recode it all... but if that is inlikely then it will be more efficient just to re-code the groups that the user accessed.
-
-As an example, if we have the following Access Levels defined.
-
-* (1)  Manager
-* (10) Admin
-* (20) Developers
-* (30) Customers
-* (90) Public
-
-The higher up in the list, the more that needs to be recoded.   If someone with Level 30 (Customer) access is revoked, then we only need to recode the items that were encoded using the Level 30 and Level 90 keys in the specified groups (or all of them).
-
-
-
-
-
+But to reduce the effort, we can give them the opportunity to either recode everything from that level and below, or just the Groups that the particular user accessed.  If there is a possibility that the user might have gained access to the raw data on the PIT server, then should recode it all... but if that is unlikely then it will be more efficient just to re-code the groups that the user accessed.
 
 
 Additional things to design and document:
