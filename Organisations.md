@@ -24,7 +24,7 @@ Since users are tied to their specific organisation... the cert/key for the User
 
 #### The Private Key for an Organisation
 
-The private key for the organisation is never actually stored as part of the organisation.  It is instead stored and used by ALL the users who have access to the organisation.
+The private key for the organisation is never actually stored as part of the organisation.  It is instead stored and used by **each** the users who have access to the organisation.
 
 #### The Public Key for an Organisation
 
