@@ -25,6 +25,24 @@ But note that it is encrypted, so what it actually will send, is a JSON pack wit
 * pack-key (this is encrypted with the client-public-key)
 * pack-data (this is encrypted with the pack-key)
 
+## New Account
+
+`api/1/newaccount`
+
+This is where the client is requesting the creation of a new account.
+
+Client will send:
+* guard-hash - A copy of the Account-Guard data that has been hashed with the long-passphrase
+* guard-raw - A copy of the raw Account-Guard data.
+* copy - A copy of the users-private key that has been protected by the long-passphrase
+* root - Pack containing the root account details for this account.
+* public - public key for this account.  This will be used to validate the signatures of packs relating to this user.
+
+Server will respond with:
+* status - true if the account was created
+* 
+
+
 ## Session Data
 
 `api/1/data`
