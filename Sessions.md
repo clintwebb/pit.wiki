@@ -1,5 +1,15 @@
 # Sessions
 
+## Adjustment
+
+> The idea of having a seperate session communications layer was preferred to counter for simple man-in-the-middle attacks... however, while attempting to implement it, it has revealled that it adds a significant amount of user-impacting complication.  I will now look at the possibility of implementing everything without the need for a session.
+
+> All the actual datapacks are already encrypted at the browser level... so we can just store them.  
+
+> When creating a new account, the client sends the Public key, and requests an account be created.  
+
+
+
 The service is provided as a web-service, but may not be able to ensure a secure connection, so an added layer of security is included.  This ensures that even if over an insecure connection, the datapacks themselves are double encrypted, once at the session layer, and once at the pack layer.
 
 Whenever the clients browser is about to deal with secure data, it asks the Server to establish a Session.
