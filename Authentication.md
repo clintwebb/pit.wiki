@@ -14,12 +14,6 @@ When the user accesses the site, they are presented with a login page, and if op
 * User accesses the website.
 * User selects that they want to create an account.
 * User enters in the required details (username, password)
-    * Secondary secure [session](Sessions) is established (this is done with every data interaction)
-        * Browser generates a private/public key pair for the session.
-        * Browser sends a request to the server to establish a session, and provides the public key.
-        * The server generates a unique private/public pair for the user session.
-        * The server determines a hash of the server-key and the client-key to generate a sessionID.
-        * The server sends the sessionID, and the public key to the user, encrypted by the client-session-key (all sensitive data after this point will be encrypted by the client browser before sending to the server, and by the server before sending to the client).
     * The username and password entered by the user, will be used to generate a large string (hashed).
     * A private/public key pair for the user is generated in the browser.
     * A copy of the private key will be protected by that large string (passphrase).
@@ -29,9 +23,10 @@ When the user accesses the site, they are presented with a login page, and if op
         * A copy of the raw Account-Guard data.
         * A copy of the users-private key that has been protected by the long-passphrase
     * Server receives this packet, creates an account with the very very basics.  Nothing else is known about it, other than it is a unique account.  The server doesn't know the username or the password.  It doesn't even have the public key.
-    * This means that the server has a copy of the private-key for the account.  But does not have a copy of the passphrase that was used to encrypt it.  So it cannot use it.  It is only storing it so that authentication can be done one browsers that do not have a copy of the key (ie, the user uses a different browser to access the service.  They need to use their username and password correctly to obtain a copy of the private-key and to decrypt it)
-    * All the relevant information is stored in the browser storage.
-* Since the account is new, a default Group pack will be created in the browser, encrypted and sent to the server.  This will be the basis of all future changes and additions to the users stored information.
+    * This means that the server has a copy of the private-key for the account.  But does not have a copy of the passphrase that was used to encrypt it.  So it cannot use it.  It is only storing it so that authentication can be done on browsers that do not have a copy of the key (ie, the user uses a different browser to access the service.  They need to use their username and password correctly to obtain a copy of the private-key and to decrypt it)
+    * All the relevant information is stored in the browser localStorage.   However, the actual information is protected by the long-password.  When the user opens the browser, it will not be able to access the information, so will ask for the username and password.  That will be used to decrypt the data stored locally, and will put that in the sessionStorage (which will disappear when the browser session is closed).
+* Since the account is new, a default Organisation will be created in the browser, encrypted and sent to the server.  This will be the basis of all future changes and additions to the users stored information.
+* Since this organisation is tied to the User account (the only thing actually), then the server will need to make note of it.
 * Browser will then walk the user through setting up any additional information.  They will be warned that unless they specifically request it, others wont have access to any of their details.
 * Account details are saved on the server.
 
@@ -49,8 +44,8 @@ Closed systems can be implemented in several ways (but these will only be implem
 
 ### Logging in on same browser
 
-* When the user accesses the site, it looks in the session data to verify it has all the information it needs.
-* If the session has not expired, it will attempt to return to the information that was being presented (for example, if a browser is closed)
+* When the user accesses the site, it looks in the localSession data to verify it has all the information it needs.
+* 
 * If the session has expired, it will ask the user for username and password.
     * Browser will validate the username and password against the stored data to validate.
     * Using the stored credentials, Browser will request from the server to validate the account.
