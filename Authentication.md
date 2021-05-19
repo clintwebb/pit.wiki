@@ -73,3 +73,8 @@ Although most people will use the same computer to access the site, that wont al
 This will be similar to logging in on a new system, except that it will not store the information in the browser storage, but will instead be in session storage.  It will also inform the server to put a very small timeout on the session-key.   This means that the actual browser will need to periodically tell the server to update the session key, but it will only do that while the user is interacting with the site (even if it is all local in the browser and not needing to commit information to the site data.  
 
 
+
+## What happens after login is successful?
+
+The browser must build up all the relevant data.   Assuming that 
+
