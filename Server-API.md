@@ -72,6 +72,11 @@ Client sends:
 Server sends:
 * org-list - array of org-hash's for that user 
 
+## Update Org Root
+
+The root pack of every organisation is the hinging point.  Once a pack has been stored, it cannot be changed, so everything chains together.  New packs point to the next pack that used to be the root pack.  So when something is changed in an organisation, then the root pack for the organisation is updated.
+
+
 ## Data Packet
 
 When a user is updating information, the browser will generate a new structure, and then submit it.  However, in order to do so, 
