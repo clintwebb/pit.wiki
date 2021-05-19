@@ -2,26 +2,16 @@
 
 Since we will be storing some essential information in a database, we will design it here.
 
-## Sessions
-
-Each browser [session](Sessions) will be unique and provide an extra layer of encryption.
-
-```
-CREATE TABLE Sessions (
-  SessionID INTEGER UNIQUE PRIMARY KEY,
-  Expires DATETIME,
-  SessionLimit INTEGER DEFAULT 600
-);
-```
-
 ## Users
 
 Not much of the users details is stored in the database, but does need a way to 
 
 ```
 -- UserID - this is used only internally for simpler database operations.  It is not sent to the user, or used by the user.
+-- OrgPack is the identifying hash of the organisation.
 CREATE TABLE Users (
   UserID INTEGER UNIQUE PRIMARY KEY,
+  IDHash STRING UNIQUE,
   Guard STRING,
   RecoveryPack STRING,
   OrgPack STRING
@@ -30,9 +20,10 @@ CREATE TABLE Users (
 
 ## Organisations
 
-[Organisations](Organisations) are similar to Users, but have no requirement to maintain recovery information.  So the main information is stored in other users packs.  However, there is occassions where organisations want some information made public, and that will be maintained in the database.  None of it should be considered private or sensitive.  Only information that would be safe to go to the "Public" would end up here.
+[Organisations](Organisations) are similar to Users, but have no requirement to maintain recovery information.  So the main information is stored in other users packs.  However, there is occasions where organisations want some information made public, and that will be maintained in the database.  None of it should be considered private or sensitive.  Only information that would be safe to go to the "Public" would end up here.
 
 ```
+
 CREATE TABLE Organisations (
   OrgID INTEGER UNIQUE PRIMARY KEY,
   OrgPack STRING,
