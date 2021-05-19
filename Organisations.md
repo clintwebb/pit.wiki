@@ -43,6 +43,49 @@ In the obscure chance that a major change is applied to an organisation that has
 
 When an organisation is restored from a backup, the database itself will not be updated. The latest data-pack for the organisation will likely no longer be there (because a restore removed it).   A user of the organisation will need to initiate a recovery.  Their own private data packs of the organisation will retain some history... so it will go back through looking for a datapack that exists.  Once it finds that, it will adjust things if needed.  
 
+
+## Organisation Storage
+
+The structure of the organisation will be in a single pack.  This will contain all the groups (folders), and all the elements within.  However, the actual data will be stored in their own individual packs.
+
+This means there will be one single encrypted chunk of data that contains 
+* all the settings for the organisation.
+* a JSON structure of all the groups (folders), and entries in the groups.
+   * each entry will also point to the pack-hash of the actual contents of the entry.
+* Org-hash of the previous Org-root (for history).
+
+```
+{ 
+  settings : {
+    orgname: 'Some Organisation'
+  },
+  members: [ 
+    { name: 'Bob Holly', id: 'ab312ab34b12' },
+    { name: 'Mary Grover', id: '8as7sahasdbads' }
+  ],
+  groups : {
+    'Webservers': {
+      groups: {
+        'main': {
+          groups: {}
+          entries: {}
+        }
+      },
+      entries: {
+        'www.example.com': { type: 'certificate', pack: "avsjswad76767213b12h" },
+        'admin@database': { type: 'credentials', pack: "hbgasjhvbdsajhvbdas" },
+        'webmaster@': { type: 'credentials', pack: "8s76dssd7fh543543ef9" }
+      }
+    }
+    'Databases': {
+      groups: {},
+      entries: {}
+    }
+  },
+  nextpack: "hag123gfk3hg54kj5665gh"
+}
+```
+
 See:
 * [Entries](Entries)
 * [Process Queues](ProcessQueues)
