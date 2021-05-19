@@ -80,8 +80,12 @@ As an example, it would look something like this:
       entries: {}
     }
   },
-  updated: { date: '2021-07-13 18:45', by-id: 'ab312ab34b12' },
-  nextpack: "hag123gfk3hg54kj5665gh"
+  updated: { 
+    date: '2021-07-13 18:45', 
+    by-id: 'ab312ab34b12' },
+    summary: "Removed Group 'Frederick'",
+    nextpack: "hag123gfk3hg54kj5665gh"
+  }
 }
 ```
 
