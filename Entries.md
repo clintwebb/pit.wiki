@@ -10,7 +10,7 @@ Note that when storing a certificate, the user will generally "upload" a PEM or 
 
 Entries will be represented as a JSON object when unpacked in the browser.  It would have been referenced by an [Organisation[(Organisations) structure.
 
-AN example might be something like this
+> AN example of a certificate entry might be something like this:
 
 ```
 {
@@ -21,6 +21,7 @@ AN example might be something like this
     csr: "base64 encoded CSR file",
     private-key: "base64 encoded Private key file in PEM format",
     certificate: "base64 encoded signed Certificate",
+    expires: '2022-01-16',
     template: { 
       ... the CSR template requirements for generating new CSR's
     },
@@ -30,5 +31,32 @@ AN example might be something like this
 }
 ```
 
+> Another example, but of a credential entry might be:
+
+```
+{
+  name: 'Barnies Pet Store Website',
+  type: credentials,
+  parts: {
+    created: '2020-04-23',
+    username: 'bob@bobbins.com',
+    password: 'xsd8udfs98udsffd',
+    url: "https://www.barnies.com/",
+    expires: null,
+    notes: 'some notes',
+    attributes: [
+      { key: 'family pet', value: 'boggles' },
+      { key: 'mothers maiden name', value: 'Hoover' },
+      { key: 'favourite snack', value: 'chocolate' }
+    ],
+    attachments: [
+      { name: 'instructions.txt', pack: '18dgdshsdh23nb34hbh345n45hb5' },
+      { name: 'reciept-2020.pdf', pack: 's8sad76dsfhnfsd7fdsfds7sfd9f' }
+    ]
+  },
+  nextpack: 'packid of the pack that existed before this last update'
+}
+
+```
 
 
