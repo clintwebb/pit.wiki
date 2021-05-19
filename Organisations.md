@@ -48,11 +48,9 @@ When an organisation is restored from a backup, the database itself will not be 
 
 The structure of the organisation will be in a single pack.  This will contain all the groups (folders), and all the elements within.  However, the actual data will be stored in their own individual packs.
 
-This means there will be one single encrypted chunk of data that contains 
-* all the settings for the organisation.
-* a JSON structure of all the groups (folders), and entries in the groups.
-   * each entry will also point to the pack-hash of the actual contents of the entry.
-* Org-hash of the previous Org-root (for history).
+This means there will be one single encrypted chunk of data that contains all the information.
+
+As an example, it would look something like this:
 
 ```
 { 
@@ -82,9 +80,12 @@ This means there will be one single encrypted chunk of data that contains
       entries: {}
     }
   },
+  updated: { date: '2021-07-13 18:45', by-id: 'ab312ab34b12' },
   nextpack: "hag123gfk3hg54kj5665gh"
 }
 ```
+
+
 
 See:
 * [Entries](Entries)
