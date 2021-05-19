@@ -33,7 +33,7 @@ CREATE TABLE Organisations (
 
 ## Organisation Targets
 
-[Organisation Targets](OrgTargets) are for submitting content to an organisation without being a member of the organisation.  Targets are specifically established.
+[Organisation Targets](OrgTargets) are for submitting content to an organisation without being a member of the organisation.  Targets are specifically established.  An organisation can have multiple targets.   The information about what to do with that target, is inside the organisation and not visible to the server, so this just details the endpoints that is needed publically to accept requests for it.
 
 ```
 CREATE TABLE ProcessQueues (
@@ -57,4 +57,22 @@ CREATE TABLE ProcessQueues (
   ProcessTime DATETIME
 );
 ```
+
+
+## Messages
+
+See [Messages](Messages).
+
+```
+-- PackID is the pack hash.
+CREATE TABLE Messages (
+  MessageID INTEGER UNIQUE PRIMARY KEY,
+  UserID INTEGER,
+  CreateTime DATETIME,
+  PackID STRING,
+  ProcessTime DATETIME
+);
+```
+
+
 
