@@ -2,7 +2,7 @@
 
 Since all the decoding of the sensitive information will be at the users endpoint (their browser), we need to ensure that the authentication process is secure.  Also it needs to be able to withstand brute force attacks even if the raw server data is obtained.
 
-NOTE that although the system uses encryption and stores very little un-encrypted data on the server, the experience for the user, should be as close as possible to what they are used to with a regular older system.
+> NOTE that although the system uses encryption and stores very little un-encrypted data on the server, the experience for the user, should be as close as possible to what they are used to with a regular older system.
 
 ## First Login
 
@@ -14,7 +14,7 @@ When the user accesses the site, they are presented with a login page, and if op
 * User accesses the website.
 * User selects that they want to create an account.
 * User enters in the required details (username, password)
-    * The username and password entered by the user, will be used to generate a large string (hashed).
+    * The username and password entered by the user, will be used to generate a large hashed string (long-passphrase).
     * A private/public key pair for the user is generated in the browser.
     * A copy of the private key will be protected by that large string (passphrase).
     * Browser generates some semi random data (which we will call an Account-Guard)
@@ -22,8 +22,9 @@ When the user accesses the site, they are presented with a login page, and if op
         * A copy of the Account-Guard data that has been hashed with the long-passphrase
         * A copy of the raw Account-Guard data.
         * A copy of the users-private key that has been protected by the long-passphrase
-    * Server receives this packet, creates an account with the very very basics.  Nothing else is known about it, other than it is a unique account.  The server doesn't know the username or the password.  It doesn't even have the public key.
-    * This means that the server has a copy of the private-key for the account.  But does not have a copy of the passphrase that was used to encrypt it.  So it cannot use it.  It is only storing it so that authentication can be done on browsers that do not have a copy of the key (ie, the user uses a different browser to access the service.  They need to use their username and password correctly to obtain a copy of the private-key and to decrypt it)
+        * Clients public key (for further signature validation).
+    * Server receives this packet, creates an account with the very very basics.  Nothing else is known about it, other than it is a unique account.  The server doesn't know the username or the password.
+    * This means that the server has an ecnrypted copy of the private-key for the account, but does not have a copy of the passphrase that was used to encrypt it.  So it cannot use it.  It is only storing it so that authentication can be done on browsers that do not have a copy of the key (ie, the user uses a different browser to access the service.  They need to use their username and password correctly to obtain a copy of the private-key and to decrypt it)
     * All the relevant information is stored in the browser localStorage.   However, the actual information is protected by the long-password.  When the user opens the browser, it will not be able to access the information, so will ask for the username and password.  That will be used to decrypt the data stored locally, and will put that in the sessionStorage (which will disappear when the browser session is closed).
 * Since the account is new, a default Organisation will be created in the browser, encrypted and sent to the server.  This will be the basis of all future changes and additions to the users stored information.
 * Since this organisation is tied to the User account (the only thing actually), then the server will need to make note of it.
@@ -44,8 +45,7 @@ Closed systems can be implemented in several ways (but these will only be implem
 
 ### Logging in on same browser
 
-* When the user accesses the site, it looks in the localSession data to verify it has all the information it needs.
-* 
+* When the user accesses the site, it looks in the localStorage and sessionStorage data to verify it has all the information it needs.
 * If the session has expired, it will ask the user for username and password.
     * Browser will validate the username and password against the stored data to validate.
     * Using the stored credentials, Browser will request from the server to validate the account.
