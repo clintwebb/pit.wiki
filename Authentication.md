@@ -58,15 +58,24 @@ Closed systems can be implemented in several ways (but these will only be implem
 Although most people will use the same computer to access the site, that wont always be the case.  If they try to login on a different computer, we want the experience to be the same as they are already currently used to (we dont want to make them carry around a certificate wallet, or anything else they aren't used to).  They just want to type in their username and password and access the services like they already have been doing.  But we need to do it in a way that keeps all the data secure.  In theory, we could do this every time, and not actually store anything on their computer.
 
 * User will access the website.
-* Browser will detect it has no stored information.
-* Browser will initiate a [session](Sessions).
-* Browser will ask the user for username and password.
-* Browser will request initial verification of account (username presented, password hashed).
-* Server will send encrypted key packet, if hash is accepted.
-* Browser will extract from the key packet, the users private key block.
-* Browser will hash the username and password to establish the passphrase to unlock the private key.
-* Browser will now request the appropriate Group packs.
-* Browser will apply the required information to the browser storage to use again in the future.
+  * Browser will detect it has no stored information.
+  * Browser will ask the User for username and password.
+* User will enter in the Username and Password for the account.
+  * Browser will request initial verification of account, providing:
+    * hashed userid
+  * Server will return the Account-Guard string.
+  * Browser will then generate the Account-Guard-Hash
+  * Browser will send the Account-Guard-Hash to the Server, providing:
+    * hashed userid
+    * Account-Guard-Hash
+  * Server will verify that the Account-Guard-Hash matches the stored value.  If they match, will return:
+    * the encrypted private-key for the User.
+    * the org-pack for that user.
+  * Browser will use the Username and Password to decrypt the private-key
+  * Browser will use the private-key to extract the pack-key for the OrgPack.
+  * Browser will use the pack-key to decrypt the OrgPack.
+  * Browser will process the OrgPack and update the dashboard display with the relevant information.
+* User can use the service.
 
 ### Logging in on a public system (don't store data)
 
