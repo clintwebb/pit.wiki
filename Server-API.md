@@ -7,16 +7,18 @@
 This is where the client is requesting the creation of a new account.
 
 Client will send:
-* id-hash - a hashed copy of the users login.
-* guard-hash - A copy of the Account-Guard data that has been hashed with the long-passphrase
-* guard-raw - A copy of the raw Account-Guard data.
-* copy - A copy of the users-private key that has been protected by the long-passphrase
-* root - Pack containing the root account details for this account (root-hash will be saved in the database).
-  * root-hash
-  * root-key
-  * root-data
-  * root-sign
-* public - public key for this account.  This will be used to validate the signatures of packs relating to this user.
+| param | description |
+|-------|-------------|
+| id    | id-hash
+| g     | guard string
+| gh    | guard hash
+| pr    | recovery data 
+| pub   | user public key
+| oh    | the hash (identifier) of the organisation
+| ok    | the pack key for the org-data
+| od    | the org pack data
+| os    | the signature of the org-pack data 
+
 
 On Success:
 * success:true
