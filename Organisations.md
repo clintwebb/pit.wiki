@@ -54,6 +54,7 @@ As an example, it would look something like this:
 
 ```
 { 
+  orgid: "hasgsa6safgsav3n",
   settings : {
     orgname: 'Some Organisation'
   },
@@ -82,9 +83,9 @@ As an example, it would look something like this:
   },
   updated: { 
     date: '2021-07-13 18:45', 
-    by-id: 'ab312ab34b12' },
+    by-id: 'ab312ab34b12',
     summary: "Removed Group 'Frederick'",
-    nextpack: "hag123gfk3hg54kj5665gh"
+    nextpack: 'hag123gfk3hg54kj5665gh'
   }
 }
 ```
