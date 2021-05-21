@@ -13,6 +13,7 @@ Client will send:
  gh  : guard hash
  pr  : recovery data 
  pub : user public key
+ oid : organisation hash id.
  oh  : the hash (identifier) of the organisation
  ok  : the pack key for the org-data
  od  : the org pack data
@@ -51,6 +52,18 @@ Client will send:
 
 Server will validate that the guard-hash matches and respond with:
 * copy - the copy of the user private key.
+
+## Get Organisation Pack
+
+`/api/1/getorg`
+
+Client Sends:
+```
+  oid: org id hash
+```
+
+Server Responds:
+* orgpack - the pack file for the organisation.
 
 ## New Organisations
 
