@@ -7,18 +7,17 @@
 This is where the client is requesting the creation of a new account.
 
 Client will send:
-| param | description |
-|-------|-------------|
-| id    | id-hash
-| g     | guard string
-| gh    | guard hash
-| pr    | recovery data 
-| pub   | user public key
-| oh    | the hash (identifier) of the organisation
-| ok    | the pack key for the org-data
-| od    | the org pack data
-| os    | the signature of the org-pack data 
-
+```
+ id  : user id-hash
+ g   : guard string
+ gh  : guard hash
+ pr  : recovery data 
+ pub : user public key
+ oh  : the hash (identifier) of the organisation
+ ok  : the pack key for the org-data
+ od  : the org pack data
+ os  : the signature of the org-pack data 
+```
 
 On Success:
 * success:true
