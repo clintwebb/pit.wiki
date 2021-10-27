@@ -46,11 +46,12 @@ Closed systems can be implemented in several ways (but these will only be implem
 ### Logging in on same browser
 
 * When the user accesses the site, it looks in the localStorage and sessionStorage data to verify it has all the information it needs.
-* If the session has expired, it will ask the user for username and password.
+* If the user did not specify to remember the login details, it will ask the user for username and password.
     * Browser will validate the username and password against the stored data to validate.
     * Using the stored credentials, Browser will request from the server to validate the account.
-    * Browser will know what the last session version number was, it will ask for updates from the primary queue.
-    * Server will send the primary queue updates (which are notifications, requests for approval, acknowledgements of approval, warnings, etc)
+    * Once validated, browser will request the orgpack for the user.
+    * when it has the orgpack, it will obtain the list of other orgs that the user has access to.   It will then request those Orgs as well.
+    * Browser will frequently request primary queue updates (which are notifications, requests for approval, acknowledgements of approval, warnings, etc)
     * Browser will process the primary queue updates, and alert the user of items that need to be actioned.  (note that entries in the primary queue will potentially cancel out.  there might be a message that says "please approve this" and then another message in the queue where you approved it.  This no longer requires action.
 
 ### Logging in on a new system (that doesn't have stored data)
