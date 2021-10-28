@@ -15,6 +15,15 @@ On a side note, each users Personal structure that was setup when they created t
 Note that anyone given access to an organisation, will have full control of that organisation.  They have the technical means to make any changes.
 
 
+## Layered Organisations.
+
+It might be possible to add another organisation to an organisation.   
+Example:
+You might have three organisations.  Production, Testing, Development. You may want to give Developers access to the Testing and Development orgs, but not to the Production org.  Each user, could be given access to each org independently... but could also set it up so that the Production Org has access to the Testing and Development orgs.  Once a user is given access to Production, they can see the keys to access the Testing and Development orgs, and they would get added automatically to their orgs list.  This could get a little complicated, but would allow a layered approach.
+By adding a user to a specific Org, they automatically get access to the other orgs that the specific org has access to.
+This also means, that anyone who has access to the an org, could technically add it to another Org.  So individual people wouldn't be added, but another Org would be added.  Will have to think about this more.
+
+
 ## Encryption of Data
 
 ### Public and Private Keys.
