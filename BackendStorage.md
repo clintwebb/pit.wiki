@@ -88,3 +88,10 @@ It becomes even more complex to process, when expecting (or receiving) more than
 
 So far in every implementation where I have used this, I have been able to design the system so that in each operation only expect one value as a result.
 
+
+## Archived and Cached data
+In some implementations, the amount of data stored might be significant, but the data that is accessed and used might be very small.  It might be more cost beneficial, to have the main active data stored on a fast system, but the older data that is rarely access, placed in some cheaper (but probably slower) system.  In a situation like this, you could have a cached file-system layer.  There are multiple ways of implementing such a solution.  It could be done at an OS layer, or more likely with a separate call-back operation.  This will be done when the system attempts to open a file, but it is not immediately in the file-system, it calls a separate script which then looks in the backup storage to obtain the file.   There may be some timeout issues to contend with.
+
+An example of a script to perform this, might be that every week all the current data is zipped up in a compressed archive.  When files are requested but not found, it will extract those files from the zip file.   
+
+
