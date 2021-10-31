@@ -5,8 +5,8 @@
 Organisations are just a mechanism to group information and make it available to authorised members of that organisation.
 It could be of a team, of a project, or of an actual organisation... the real world group is irrelevant, but within the product, it represents an isolated structure.
 
-Users can be members of different organisations, but organisations themselves do not have any interactions.
-There is no information shared between organisations.  There is no hierarchy of organisations.
+Users can be members of different organisations, but organisations themselves do not have any interactions (for now).
+There is currently no information shared between organisations, and there is no hierarchy of organisations.  However, it is possible to implement it so that one Organisation automatically provides access to another Organisation. 
 
 A user to the system can create an organisation.  However, the organisation isn't specifically tied to that user, other than that user created it, therefore they would start out having access to it, and can invite/allow others to access that organisation.   The person who created the Organisation can also be removed from it.  Everyone who has access to the organisation, actually has full control of it.
 
