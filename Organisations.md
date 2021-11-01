@@ -23,6 +23,9 @@ You might have three organisations.  Production, Testing, Development. You may w
 By adding a user to a specific Org, they automatically get access to the other orgs that the specific org has access to.
 This also means, that anyone who has access to the an org, could technically add it to another Org.  So individual people wouldn't be added, but another Org would be added.  Will have to think about this more.
 
+## Shared Information
+
+When a user joins an organisation, all members of that organisation will be informed of the member.  They will have the userhash, as well as the username (normally an email address).  By joining an Organisation, the user is giving away some of their identifying information.
 
 ## Encryption of Data
 
