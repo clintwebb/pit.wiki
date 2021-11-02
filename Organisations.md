@@ -102,6 +102,9 @@ As an example, it would look something like this:
 }
 ```
 
+## Organisation Front-end handling
+
+When the user logs in, they are automatically given the current orgpack for their account.  If they are members of other organisations, then the details of the other orgs are in their main orgpack, which will then trigger a request for all the other orgpacks.  
 
 
 See:
