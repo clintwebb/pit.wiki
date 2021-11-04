@@ -1,3 +1,4 @@
+
 # Organisations
 
 > NOTE: The term Organisation is just a way of grouping items that are isolated in some way.  We could also use the term Zones.
@@ -104,8 +105,31 @@ As an example, it would look something like this:
 
 ## Organisation Front-end handling
 
-When the user logs in, they are automatically given the current orgpack for their account.  If they are members of other organisations, then the details of the other orgs are in their main orgpack, which will then trigger a request for all the other orgpacks.  
+When the user logs in, they are automatically given the current orgpack for their account.  If they are members of other organisations, then the details of the other orgs are in their main orgpack, which will then trigger a request for all the other orgpacks.  When they receive the orgpacks, for other organisations, they may not be able to extract it if the orgpack key has changed.  In this case, once the user has processed everything in the process queue, then they should have the new updated key, and will be able to open the other orgpacks.  When the pack for the Org is recieved, it would potentially contain a lot of data.  Our session storage is limited to 5mb.  So when keeping a copy of the orgpacks in the session, we might have to use some compression.
 
+
+## Rebuilding the Organisation data (and replacing packs).
+
+An organisation may need to be changed significantly.  This will likely occur when a user is being removed from the Organisation.  When a user is removed from an organisation, the org generates a new Private Key.  This new private key is passed on to all the remaining members of the organisation, using [Process Queues](ProcessQueues).  
+
+We can handle the rebuild in several ways:
+
+1. We can re-encrypt the main pack, which contains the private key of the old packs.  This can be used to extract all the historical packs.
+1. We can rebuild all the packs that are associated with the organisation.  To accomplish this, all the data needs to be rebuilt.  This is done by loading all the packs related to the Org, and re-encrypt them.  When an old pack is replaced by a new pack, the old pack should be removed.  But this should only be done by something that can prove that it is a member of the organisation. 
+1. When a new pack is generated, the contents of the old pack could be stored in a historical structure in the new pack, and the old pack itself removed.  A setting in the Org can indicate how many historical records to maintain (or even maybe a date, like 5 years...).
+
+
+Would it make sense to maintain thousands of separate packs, when all the data could be contained inside the main Organisation pack?  Because every stored certificate woiuld require a seperate pack?   Its probably not very necessary.   Maybe only for files (attachments) that are added to the organisation.   In this case, the history of each upgrade really probably should be kept in each pack.   If someone does obtain the pack files, it would be quite easy to determine which pack was the latest, as it would have the most recent timestamp.
+
+
+
+## Maintaining the integrity of an Organisation
+
+When a user is removed from the organisation, there is no way at all to ensure that the user doesn't have a copy of anything that was in the organisation before they were removed.  So if you remove someone, you would have to replace all the secret information in there.  If you are storing passwords, the only way to ensure integrity is to replace all those passwords with new ones.
+
+
+
+## Additional Information
 
 See:
 * [Entries](Entries)
